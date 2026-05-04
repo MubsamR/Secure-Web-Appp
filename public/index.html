@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureAuth | Secure Web App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <!-- Auth Card -->
+        <div id="auth-card" class="card glass">
+            <header class="card-header">
+                <h1>SecureAuth</h1>
+                <p id="card-subtitle">Welcome back! Please login to continue.</p>
+            </header>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="switch-auth">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </form>
+
+            <!-- 2FA Verification Form (Hidden by default) -->
+            <form id="2fa-form" class="auth-form hidden">
+                <div class="card-header">
+                    <h2>2FA Verification</h2>
+                    <p>Enter the 6-digit code sent to your device.</p>
+                </div>
+                <div class="form-group">
+                    <label for="2fa-code">Verification Code</label>
+                    <input type="text" id="2fa-code" placeholder="123456" maxlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Verify Code</button>
+            </form>
+
+            <!-- Signup Form (Hidden by default) -->
+            <form id="signup-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="johndoe" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="name@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="••••••••" required minlength="8">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+                <p class="switch-auth">Already have an account? <a href="#" id="show-login">Log in</a></p>
+            </form>
+
+            <div id="message" class="message"></div>
+        </div>
+
+        <!-- Dashboard (Hidden by default) -->
+        <div id="dashboard" class="card glass hidden">
+            <header class="card-header">
+                <h1>Dashboard</h1>
+                <p>Welcome, <span id="user-display-name">User</span>!</p>
+            </header>
+            <div class="dashboard-content">
+                <p>This is a protected area. Your session is securely managed.</p>
+                <div class="security-info">
+                    <h3>Security Measures Active:</h3>
+                    <ul>
+                        <li>HTTP-Only Session Cookies</li>
+                        <li>BCRYPT Password Hashing (12 rounds)</li>
+                        <li>SQL Injection Prevention via Parameterized Queries</li>
+                        <li>XSS Protection via Helmet & Content Security Policy</li>
+                        <li>CSRF Mitigation</li>
+                        <li>Audit Logging</li>
+                    </ul>
+                    <div class="setting-item">
+                        <span>Two-Factor Authentication (2FA)</span>
+                        <label class="switch">
+                            <input type="checkbox" id="2fa-toggle">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="audit-logs">
+                    <h3>Recent Security Events:</h3>
+                    <div id="audit-logs-list" class="logs-list">
+                        <p class="text-muted">Loading logs...</p>
+                    </div>
+                </div>
+                <div class="danger-zone">
+                    <h3>Danger Zone</h3>
+                    <p>Deleting your account is permanent and cannot be undone.</p>
+                    <button id="show-delete-modal" class="btn btn-danger">Delete Account</button>
+                </div>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+
+        <!-- Delete Account Modal (Hidden) -->
+        <div id="delete-modal" class="modal-overlay hidden">
+            <div class="modal card glass">
+                <h2>Are you absolutely sure?</h2>
+                <p>This action will permanently delete your account and all associated logs.</p>
+                <div class="form-group">
+                    <label for="delete-confirm-password">Confirm Password</label>
+                    <input type="password" id="delete-confirm-password" placeholder="Enter your password to confirm">
+                </div>
+                <div class="modal-actions">
+                    <button id="cancel-delete" class="btn btn-secondary">Cancel</button>
+                    <button id="confirm-delete" class="btn btn-danger">Yes, Delete My Account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
